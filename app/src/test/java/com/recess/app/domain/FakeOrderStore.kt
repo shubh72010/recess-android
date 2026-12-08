@@ -11,13 +11,14 @@ class FakeOrderStore : OrderDataSource {
     var linked = true
     var staffIds = setOf("staff-1")
 
-    fun foodItem(id: String, pricePaise: Int, available: Boolean = true) = FoodItemEntity(
+    fun foodItem(id: String, pricePaise: Int, available: Boolean = true, sizes: List<String> = emptyList()) = FoodItemEntity(
         id = id,
         name = id.replaceFirstChar { it.uppercase() },
         description = "test item",
         categoryId = "cat",
         pricePaise = pricePaise,
         isAvailable = available,
+        sizes = sizes,
         createdAt = 0,
         updatedAt = 0,
     )

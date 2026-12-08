@@ -38,9 +38,11 @@ body 14–16sp/400, labels 11–12sp/600 with slight positive tracking. Monospac
 collection codes, so a code reads as a code.
 
 **Components**
-- Food rows: 58dp category tile with a tinted background and a category glyph, name in title
-  weight, two-line description, price bold. The tile replaces photography: offline, instant,
-  consistent.
+- Item detail: size chips (6 per row) for sized items; the primary CTA stays disabled as
+  "Choose a size" until one is picked, then shows the priced "Add" action.
+- Food and uniform rows: 58dp category tile with a tinted background and a category glyph, name in
+  title weight, two-line description, price bold. The tile replaces photography: offline, instant,
+  consistent. Quick add is hidden for sized items so a size is never guessed.
 - Availability: pill in primary container, or error container when sold out.
 - Order status: pill colour-coded by stage (placed = tertiary, preparing = saffron,
   ready = green, collected = neutral, cancelled = error).
@@ -67,6 +69,8 @@ cafeteria app used while queueing benefits from predictable, instant feedback.
 
 ## Deliberate decisions
 
+- Uniforms live in the same catalogue as food, with a per-item size list and a distinct glyph,
+  instead of a second store flow: one cart, one checkout, one collection-code path.
 - No hero photography and no image loading library: the app must work entirely offline and the
   seed has no licensed photos.
 - Categories use chips rather than a horizontal image carousel — faster to scan at a counter.

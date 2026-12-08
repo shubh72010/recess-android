@@ -84,7 +84,7 @@ fun MenuScreen(
                                     checked = item.isAvailable,
                                     onCheckedChange = { onToggleAvailability(item.id, it) },
                                 )
-                                canOrder && onQuickAdd != null && item.isAvailable -> FilledIconButton(
+                                canOrder && onQuickAdd != null && item.isAvailable && item.sizes.isEmpty() -> FilledIconButton(
                                     onClick = {
                                         onQuickAdd(item)
                                     },
@@ -157,9 +157,10 @@ fun FoodDetailScreen(
     cartCount: Int,
     onBack: () -> Unit,
     onCartClick: () -> Unit,
-    onAddToCart: (quantity: Int) -> Unit,
+    onAddToCart: (quantity: Int, size: String?) -> Unit,
 ) {
     var quantity by rememberSaveable(item?.id) { mutableIntStateOf(1) }
+    var selectedSize by rememberSaveable(item?.id) { mutableStateOf<String?>(null) }
     var added by remember(item?.id) { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize()) {
@@ -207,13 +208,38 @@ fun FoodDetailScreen(
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (item.sizes.isNotEmpty()) {
+                Spacer(Modifier.height(18.dp))
+                Text("Size", style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(8.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    item.sizes.chunked(6).forEach { rowSizes ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            rowSizes.forEach { size ->
+                                FilterChip(
+                                    selected = selectedSize == size,
+                                    onClick = {
+                                        selectedSize = size
+                                        added = false
+                                    },
+                                    label = { Text(size) },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
             Spacer(Modifier.height(20.dp))
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Spacer(Modifier.height(16.dp))
-            Text("Cafeteria notes", style = MaterialTheme.typography.titleSmall)
+            Text("Availability", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(6.dp))
             Text(
-                "Freshly prepared at the counter. Availability updates live as the kitchen runs out.",
+                if (item.sizes.isNotEmpty()) {
+                    "Uniform orders can be collected from the school store once staff mark them ready."
+                } else {
+                    "Freshly prepared at the counter. Availability updates live as the kitchen runs out."
+                },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -267,13 +293,18 @@ fun FoodDetailScreen(
                         Spacer(Modifier.width(12.dp))
                         Button(
                             onClick = {
-                                onAddToCart(quantity)
+                                onAddToCart(quantity, selectedSize)
                                 added = true
                             },
+                            enabled = item.sizes.isEmpty() || selectedSize != null,
                             modifier = Modifier.weight(1f).height(52.dp),
                         ) {
                             Text(
-                                "Add · ${formatPaise(item.pricePaise * quantity)}",
+                                if (item.sizes.isNotEmpty() && selectedSize == null) {
+                                    "Choose a size"
+                                } else {
+                                    "Add · ${formatPaise(item.pricePaise * quantity)}"
+                                },
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )

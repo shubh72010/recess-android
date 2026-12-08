@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.recess.app.data.db.StudentEntity
 import com.recess.app.data.repo.AccountRepository
 import com.recess.app.data.repo.MenuRepository
+import com.recess.app.domain.CartKey
 import com.recess.app.domain.CartStore
 import com.recess.app.domain.PlaceOrderRequest
 import com.recess.app.domain.PlaceOrderResult
@@ -26,6 +27,7 @@ data class CheckoutLine(
     val quantity: Int,
     val available: Boolean,
     val subtotalPaise: Int,
+    val size: String? = null,
 )
 
 data class CheckoutUi(
@@ -76,9 +78,9 @@ class CheckoutViewModel(
         val lines = cart.lines.map { line ->
             val live = byId[line.foodItemId]
             if (live == null) {
-                CheckoutLine(line.foodItemId, line.name, line.unitPricePaise, line.quantity, false, line.subtotalPaise)
+                CheckoutLine(line.foodItemId, line.name, line.unitPricePaise, line.quantity, false, line.subtotalPaise, line.size)
             } else {
-                CheckoutLine(live.id, live.name, live.pricePaise, line.quantity, live.isAvailable, live.pricePaise * line.quantity)
+                CheckoutLine(live.id, live.name, live.pricePaise, line.quantity, live.isAvailable, live.pricePaise * line.quantity, line.size)
             }
         }
         val selected = state.selectedChildId ?: children.firstOrNull()?.id
@@ -112,7 +114,7 @@ class CheckoutViewModel(
                 PlaceOrderRequest(
                     parentId = parentId,
                     studentId = childId,
-                    quantities = state.lines.associate { it.foodItemId to it.quantity },
+                    quantities = state.lines.associate { CartKey(it.foodItemId, it.size) to it.quantity },
                     clientRequestId = requestId,
                     note = state.note,
                 ),

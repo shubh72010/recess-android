@@ -197,8 +197,8 @@ fun RoleNavHost(
                     cartCount = cart.itemCount,
                     onBack = { navController.popBackStack() },
                     onCartClick = { if (role == Role.PARENT) navController.navigate(Routes.CART) },
-                    onAddToCart = { quantity ->
-                        item?.let { container.cartStore.add(it.id, it.name, it.pricePaise, quantity) }
+                    onAddToCart = { quantity, size ->
+                        item?.let { container.cartStore.add(it.id, it.name, it.pricePaise, quantity, size) }
                     },
                 )
             }
@@ -241,8 +241,8 @@ fun RoleNavHost(
                         cart = cart,
                         liveItems = menuUi.items.associateBy { it.id },
                         onBack = { navController.popBackStack() },
-                        onQuantityChange = container.cartStore::setQuantity,
-                        onRemove = container.cartStore::remove,
+                        onQuantityChange = { line, quantity -> container.cartStore.setQuantity(line.key, quantity) },
+                        onRemove = { container.cartStore.remove(it.key) },
                         onCheckout = { navController.navigate(Routes.CHECKOUT) },
                         onBrowseMenu = { goTop(Routes.MENU) },
                     )
@@ -389,6 +389,7 @@ fun RoleNavHost(
                                 categoryId = categoryId,
                                 available = available,
                                 createdAt = existing?.createdAt,
+                                sizes = existing?.sizes ?: emptyList(),
                             )
                         },
                     )

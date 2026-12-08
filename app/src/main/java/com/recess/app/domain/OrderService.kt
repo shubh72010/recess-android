@@ -24,7 +24,8 @@ interface OrderDataSource {
 data class PlaceOrderRequest(
     val parentId: String,
     val studentId: String,
-    val quantities: Map<String, Int>,
+    /** Keyed by item and chosen size so the same shirt in two sizes stays two lines. */
+    val quantities: Map<CartKey, Int>,
     val clientRequestId: String,
     val note: String? = null,
 )
@@ -36,7 +37,7 @@ sealed interface PlaceOrderResult {
     data class Duplicate(val orderId: String, val collectionToken: String) : PlaceOrderResult
     data class Rejected(val message: String, val reason: Reason) : PlaceOrderResult
 
-    enum class Reason { EMPTY_CART, INVALID_QUANTITY, ITEM_UNAVAILABLE, NOT_LINKED, PAYMENT_DECLINED }
+    enum class Reason { EMPTY_CART, INVALID_QUANTITY, INVALID_SIZE, ITEM_UNAVAILABLE, NOT_LINKED, PAYMENT_DECLINED }
 }
 
 sealed interface CollectResult {
@@ -76,24 +77,35 @@ class OrderService(
             return PlaceOrderResult.Rejected("That student is not linked to this parent account.", PlaceOrderResult.Reason.NOT_LINKED)
         }
 
-        val catalogue = data.menuItems(request.quantities.keys.toList()).associateBy { it.id }
-        if (catalogue.size != request.quantities.size) {
+        val catalogue = data.menuItems(request.quantities.keys.map { it.foodItemId }.distinct()).associateBy { it.id }
+        if (catalogue.size != request.quantities.keys.map { it.foodItemId }.distinct().size) {
             return PlaceOrderResult.Rejected("An item is no longer on the menu.", PlaceOrderResult.Reason.ITEM_UNAVAILABLE)
         }
         val unavailable = catalogue.values.firstOrNull { !it.isAvailable }
         if (unavailable != null) {
             return PlaceOrderResult.Rejected("${unavailable.name} is sold out right now.", PlaceOrderResult.Reason.ITEM_UNAVAILABLE)
         }
+        val badSize = request.quantities.keys.firstOrNull { key ->
+            val item = catalogue.getValue(key.foodItemId)
+            key.size != null && key.size !in item.sizes || item.sizes.isNotEmpty() && key.size == null
+        }
+        if (badSize != null) {
+            return PlaceOrderResult.Rejected(
+                "Choose a valid size for ${catalogue.getValue(badSize.foodItemId).name}.",
+                PlaceOrderResult.Reason.INVALID_SIZE,
+            )
+        }
 
         // Prices always come from the catalogue, never from the client.
-        val lines = request.quantities.map { (foodItemId, quantity) ->
-            val item = catalogue.getValue(foodItemId)
+        val lines = request.quantities.map { (key, quantity) ->
+            val item = catalogue.getValue(key.foodItemId)
             OrderItemEntity(
                 id = newId(),
                 orderId = "",
                 foodItemId = item.id,
                 itemNameSnapshot = item.name,
                 unitPricePaise = item.pricePaise,
+                size = key.size,
                 quantity = quantity,
                 subtotalPaise = item.pricePaise * quantity,
             )

@@ -142,10 +142,9 @@ private data class CategoryVisual(val glyph: String, val tint: Color)
 
 private fun categoryVisual(categoryId: String?): CategoryVisual = when (categoryId) {
     "cat-patties" -> CategoryVisual("🥟", Color(0xFFD89A4E))
-    "cat-burgers" -> CategoryVisual("🍔", Color(0xFFC96F4A))
-    "cat-chinese" -> CategoryVisual("🍜", Color(0xFFC05B54))
     "cat-snacks" -> CategoryVisual("🥪", Color(0xFFA98B3C))
     "cat-beverages" -> CategoryVisual("🥤", Color(0xFF4E8FA0))
+    "cat-uniforms" -> CategoryVisual("👕", Color(0xFF5A7FA8))
     else -> CategoryVisual("🍽️", Color(0xFF7C8B80))
 }
 

@@ -57,6 +57,7 @@ class MenuViewModel(private val repository: MenuRepository) : ViewModel() {
         categoryId: String,
         available: Boolean,
         createdAt: Long?,
+        sizes: List<String> = emptyList(),
     ) {
         val trimmedName = name.trim()
         val paise = priceRupees.trim().toDoubleOrNull()?.times(100)?.roundToInt()
@@ -84,6 +85,7 @@ class MenuViewModel(private val repository: MenuRepository) : ViewModel() {
                     pricePaise = paise!!,
                     imageUrl = null,
                     isAvailable = available,
+                    sizes = sizes,
                     createdAt = createdAt ?: now,
                     updatedAt = now,
                 ),

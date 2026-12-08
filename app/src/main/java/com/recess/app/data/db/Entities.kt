@@ -25,6 +25,8 @@ data class FoodItemEntity(
     val pricePaise: Int,
     val imageUrl: String? = null,
     val isAvailable: Boolean = true,
+    /** Empty for food; uniform items list the sizes they come in. */
+    val sizes: List<String> = emptyList(),
     val createdAt: Long,
     val updatedAt: Long,
 )
@@ -63,6 +65,8 @@ data class OrderItemEntity(
     /** Snapshot so history never changes when the menu does. */
     val itemNameSnapshot: String,
     val unitPricePaise: Int,
+    /** Size chosen at checkout, null for food and other unsized items. */
+    val size: String? = null,
     val quantity: Int,
     val subtotalPaise: Int,
 )

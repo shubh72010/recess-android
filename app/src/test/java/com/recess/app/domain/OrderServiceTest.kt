@@ -23,7 +23,7 @@ class OrderServiceTest {
     private fun request(requestId: String = "req-1") = PlaceOrderRequest(
         parentId = "parent-1",
         studentId = "student-1",
-        quantities = mapOf("paneer-patty" to 2, "cold-coffee" to 1),
+        quantities = mapOf(CartKey("paneer-patty") to 2, CartKey("cold-coffee") to 1),
         clientRequestId = requestId,
     )
 
@@ -108,11 +108,11 @@ class OrderServiceTest {
         assertEquals(PlaceOrderResult.Reason.EMPTY_CART, (empty as PlaceOrderResult.Rejected).reason)
 
         val tooMany = service().placeOrder(
-            request().copy(quantities = mapOf("paneer-patty" to Cart.MAX_QUANTITY + 1)),
+            request().copy(quantities = mapOf(CartKey("paneer-patty") to Cart.MAX_QUANTITY + 1)),
         )
         assertEquals(PlaceOrderResult.Reason.INVALID_QUANTITY, (tooMany as PlaceOrderResult.Rejected).reason)
 
-        val zero = service().placeOrder(request().copy(quantities = mapOf("paneer-patty" to 0)))
+        val zero = service().placeOrder(request().copy(quantities = mapOf(CartKey("paneer-patty") to 0)))
         assertEquals(PlaceOrderResult.Reason.INVALID_QUANTITY, (zero as PlaceOrderResult.Rejected).reason)
         assertTrue(store.orders.isEmpty())
     }
@@ -192,5 +192,31 @@ class OrderServiceTest {
     fun `unknown collection code is reported`() = runBlocking {
         assertEquals(CollectResult.UnknownToken, service().collect("RC-ZZZZZ", "staff-1"))
         assertNull(store.orders["id-1"])
+    }
+
+    @Test
+    fun `uniform sizes are required, validated and frozen on the line`() = runBlocking {
+        store.menu["uniform-shirt"] = store.foodItem("uniform-shirt", 45000, sizes = listOf("32", "34"))
+
+        val missing = service().placeOrder(
+            request("req-1").copy(quantities = mapOf(CartKey("uniform-shirt") to 1)),
+        )
+        assertEquals(PlaceOrderResult.Reason.INVALID_SIZE, (missing as PlaceOrderResult.Rejected).reason)
+
+        val wrong = service().placeOrder(
+            request("req-2").copy(quantities = mapOf(CartKey("uniform-shirt", "99") to 1)),
+        )
+        assertEquals(PlaceOrderResult.Reason.INVALID_SIZE, (wrong as PlaceOrderResult.Rejected).reason)
+
+        val twoSizes = service().placeOrder(
+            request("req-3").copy(
+                quantities = mapOf(CartKey("uniform-shirt", "32") to 1, CartKey("uniform-shirt", "34") to 2),
+            ),
+        )
+        assertTrue(twoSizes is PlaceOrderResult.Placed)
+        assertEquals(135_000, (twoSizes as PlaceOrderResult.Placed).totalPaise)
+        assertEquals(2, store.items.size)
+        assertEquals(setOf("32", "34"), store.items.mapNotNull { it.size }.toSet())
+        assertEquals(2, store.items.first { it.size == "34" }.quantity)
     }
 }

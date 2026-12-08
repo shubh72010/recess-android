@@ -23,7 +23,7 @@ class CartTest {
         val cart = Cart().add("a", "Patty", 3000, 50)
         assertEquals(Cart.MAX_QUANTITY, cart.quantityOf("a"))
 
-        val reduced = cart.setQuantity("a", 0)
+        val reduced = cart.setQuantity(CartKey("a"), 0)
         assertTrue(reduced.isEmpty)
         assertEquals(0, reduced.totalPaise)
     }
@@ -47,8 +47,24 @@ class CartTest {
         assertEquals(6000 + 4000 + 6000, cart.totalPaise)
         assertEquals(6, cart.itemCount)
 
-        val withoutCoffee = cart.remove("coffee")
+        val withoutCoffee = cart.remove(CartKey("coffee"))
         assertEquals(2, withoutCoffee.lines.size)
         assertEquals(12000, withoutCoffee.totalPaise)
+    }
+
+    @Test
+    fun `the same uniform in two sizes stays two lines`() {
+        val cart = Cart()
+            .add("shirt", "School Shirt", 45000, 1, "32")
+            .add("shirt", "School Shirt", 45000, 2, "34")
+            .add("shirt", "School Shirt", 45000, 1, "32")
+
+        assertEquals(2, cart.lines.size)
+        assertEquals(4, cart.quantityOf("shirt"))
+        assertEquals(180000, cart.totalPaise)
+
+        val biggerOnly = cart.setQuantity(CartKey("shirt", "34"), 1)
+        assertEquals(135000, biggerOnly.totalPaise)
+        assertEquals(2, biggerOnly.lines.first { it.size == "32" }.quantity)
     }
 }

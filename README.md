@@ -1,25 +1,21 @@
-# Recess — school cafeteria ordering
+# Recess — school cafeteria and uniform store
 
-An offline-first Android prototype for a school cafeteria: parents order and pay (simulated)
-for their child, students show a single-use collection code, and cafeteria staff run the menu
-and the counter.
+An offline-first Android prototype for a school: parents order and pay (simulated) for their
+child's lunch or uniform, students show a single-use collection code, and staff run the menu,
+the uniform sizes and the counter.
 
 Everything runs on the device. No Firebase, no Supabase, no network permission, no API keys.
 
-| Sign in | Parent menu | Staff dashboard |
+| Sign in | Staff dashboard | Order with collection code |
 |---|---|---|
-| ![Sign in](docs/screenshots/01-sign-in.png) | ![Parent menu](docs/screenshots/02-parent-menu.png) | ![Staff dashboard](docs/screenshots/03-staff-dashboard.png) |
-
-| Student home | Order with collection code |
-|---|---|
-| ![Student home](docs/screenshots/04-student-home.png) | ![Order detail](docs/screenshots/05-order-token.png) |
+| ![Sign in](docs/screenshots/01-sign-in.png) | ![Staff dashboard](docs/screenshots/03-staff-dashboard.png) | ![Order detail](docs/screenshots/05-order-token.png) |
 
 ## Download
 
 APKs are attached to [Releases](https://github.com/shubh72010/recess-android/releases/latest).
 
 ```bash
-adb install -r Recess-1.0.0.apk
+adb install -r Recess-1.1.0.apk
 ```
 
 Requires Android 7.0 (API 24) or newer. The APK is signed with a project self-signed key, so it
@@ -55,6 +51,10 @@ ui/          Compose screens, per-role navigation, ViewModels, design system
 ```
 
 - **Money** is stored in paise (`Int`). `formatPaise` is the only formatter.
+- **Sizes** are per-item (`food_items.sizes`, comma-separated in Room) and chosen on the item
+  screen. The cart key is `(foodItemId, size)`, so the same shirt in 32 and 34 stays two lines,
+  and `order_items.size` freezes the choice into history. `OrderService` rejects a missing or
+  unknown size before charging.
 - **Prices are never taken from the client.** `OrderService.placeOrder` re-reads the catalogue,
   recomputes totals, writes name/price snapshots into `order_items`, then charges.
 - **Payment** goes through `PaymentProvider`. `MockPaymentProvider` is offline, explicitly
@@ -77,8 +77,9 @@ ui/          Compose screens, per-role navigation, ViewModels, design system
 
 - **Student** — home (ready-order banner, open orders), menu, item detail, order list and detail
   with the collection code, profile. Cannot order.
-- **Parent** — menu with quick add, item detail, cart, checkout (child selector, note, simulated
-  payment), confirmation with collection code, order history and detail.
+- **Parent** — menu and uniform store with quick add, item detail with size chips, cart, checkout
+  (child selector, note, simulated payment), confirmation with collection code, order history and
+  detail.
 - **Staff** — dashboard (today's counts, ready queue, management links), kitchen board with token
   verification, order detail with legal status actions, menu management (add, edit, price,
   availability), availability board, reports (status breakdown, top sellers), profile.
@@ -88,9 +89,13 @@ item detail, order list, order detail, profile, confirmation.
 
 ## Seed data
 
-5 categories, 12 items (two sold out), 3 students, 3 parents (one linked child each),
-2 staff accounts, and 6 orders across `PLACED`, `PREPARING`, `READY`, `COLLECTED` (×2),
-`CANCELLED`. Prices are fictional demo values.
+4 categories (Patties, Snacks, Beverages, Uniforms), 13 items (two sold out), 3 students,
+3 parents (one linked child each), 2 staff accounts, and 6 orders across `PLACED`, `PREPARING`,
+`READY`, `COLLECTED` (×2), `CANCELLED`. The five uniform items come in sizes 24–40. Prices are
+fictional demo values.
+
+Version 1.1.0 ships a Room migration from the 1.0.0 database: Burgers and Chinese are removed,
+the uniform category and its items are added, and existing orders keep their name/price snapshots.
 
 Sign in as:
 
@@ -107,7 +112,7 @@ Room seeds once; clear app data (`adb shell pm clear com.recess.app`) to reseed.
 
 ```bash
 ./gradlew :app:assembleDebug          # debug APK
-./gradlew :app:testDebugUnitTest      # 24 unit tests
+./gradlew :app:testDebugUnitTest      # 26 unit tests
 ./gradlew :app:lintDebug              # lint
 ./gradlew :app:assembleRelease        # signed release APK (see below)
 adb install -r app/build/outputs/apk/release/app-release.apk
@@ -132,10 +137,11 @@ Without that file the release variant still assembles, but stays unsigned.
 
 ## Tests
 
-JVM tests cover the business rules that matter (24 total):
+JVM tests cover the business rules that matter (26 total):
 
-- cart maths, quantity caps, line caps, merge and removal
+- cart maths, quantity caps, line caps, merge and removal, and per-size cart lines
 - catalogue repricing, snapshots, sold-out and unknown-item rejection
+- uniform sizes: required for sized items, validated against the catalogue, frozen on the line
 - payment decline creates nothing; retried checkout returns the same order
 - parent cancellation window, cross-parent cancellation refusal
 - status path enforcement for staff, parent and student
@@ -153,5 +159,7 @@ JVM tests cover the business rules that matter (24 total):
 - No remote error handling: Room is local, so screens handle empty/loading states and
   operational errors (sold out, declined payment, illegal transitions) rather than network errors.
 - Auth is a prototype account picker, not a password or server-enforced identity system.
+- Staff can edit price, description and availability, but not the uniform size range of an item
+  (sizes are seeded with the catalogue).
 - Release builds keep R8 disabled to avoid shipping an unverified shrinker config; the APK is
   therefore larger than a production build would be.

@@ -34,8 +34,8 @@ fun CartScreen(
     cart: Cart,
     liveItems: Map<String, FoodItemEntity>,
     onBack: () -> Unit,
-    onQuantityChange: (String, Int) -> Unit,
-    onRemove: (String) -> Unit,
+    onQuantityChange: (com.recess.app.domain.CartLine, Int) -> Unit,
+    onRemove: (com.recess.app.domain.CartLine) -> Unit,
     onCheckout: () -> Unit,
     onBrowseMenu: () -> Unit,
 ) {
@@ -67,7 +67,7 @@ fun CartScreen(
             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            items(cart.lines, key = { it.foodItemId }) { line ->
+            items(cart.lines, key = { "${it.foodItemId}|${it.size.orEmpty()}" }) { line ->
                 val live = liveItems[line.foodItemId]
                 Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.medium) {
                     Column(Modifier.padding(14.dp)) {
@@ -75,7 +75,7 @@ fun CartScreen(
                             Column(Modifier.weight(1f)) {
                                 Text(line.name, style = MaterialTheme.typography.titleSmall)
                                 Text(
-                                    "${formatPaise(livePrice(line))} each",
+                                    listOfNotNull(line.size?.let { "Size $it" }, "${formatPaise(livePrice(line))} each").joinToString(" · "),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -89,13 +89,13 @@ fun CartScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             QuantityStepper(
                                 quantity = line.quantity,
-                                onDecrease = { onQuantityChange(line.foodItemId, line.quantity - 1) },
-                                onIncrease = { onQuantityChange(line.foodItemId, line.quantity + 1) },
+                                onDecrease = { onQuantityChange(line, line.quantity - 1) },
+                                onIncrease = { onQuantityChange(line, line.quantity + 1) },
                                 decreaseEnabled = true,
                                 increaseEnabled = line.quantity < Cart.MAX_QUANTITY,
                             )
                             Spacer(Modifier.weight(1f))
-                            TextButton(onClick = { onRemove(line.foodItemId) }) { Text("Remove") }
+                            TextButton(onClick = { onRemove(line) }) { Text("Remove") }
                         }
                         if (live != null && !live.isAvailable) {
                             Spacer(Modifier.height(6.dp))
@@ -204,7 +204,10 @@ fun CheckoutScreen(
                         ) {
                             Text("${line.quantity}×", style = MaterialTheme.typography.titleSmall, modifier = Modifier.width(30.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(line.name, style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    listOfNotNull(line.name, line.size?.let { "Size $it" }).joinToString(" · "),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
                                 if (!line.available) {
                                     Text(
                                         "Sold out — remove from cart",

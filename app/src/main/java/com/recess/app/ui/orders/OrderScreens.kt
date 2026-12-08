@@ -338,7 +338,10 @@ private fun ColumnScope.OrderItems(ui: OrderDetailUi) {
         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
             Text("${line.quantity}×", style = MaterialTheme.typography.titleSmall, modifier = Modifier.width(30.dp))
             Column(Modifier.weight(1f)) {
-                Text(line.itemNameSnapshot, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    listOfNotNull(line.itemNameSnapshot, line.size?.let { "Size $it" }).joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
                 Text(
                     "${formatPaise(line.unitPricePaise)} each",
                     style = MaterialTheme.typography.bodySmall,
