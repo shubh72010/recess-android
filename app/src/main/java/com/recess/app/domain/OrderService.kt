@@ -117,7 +117,7 @@ class OrderService(
             PaymentRequest(
                 idempotencyKey = request.clientRequestId,
                 amountPaise = total,
-                description = "Recess cafeteria order",
+                description = "School canteen order",
             ),
         )
         if (payment is PaymentResult.Declined) {

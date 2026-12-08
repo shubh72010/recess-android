@@ -480,7 +480,7 @@ fun SplashScreen() {
     Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
         Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
             androidx.compose.material3.Text(
-                "Recess",
+                "School Canteen",
                 style = androidx.compose.material3.MaterialTheme.typography.displaySmall,
             )
             androidx.compose.foundation.layout.Spacer(Modifier.height(12.dp))

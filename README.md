@@ -1,4 +1,4 @@
-# Recess — school cafeteria and uniform store
+# School Canteen — cafeteria and uniform store
 
 An offline-first Android prototype for a school: parents order and pay (simulated) for their
 child's lunch or uniform, students show a single-use collection code, and staff run the menu,
