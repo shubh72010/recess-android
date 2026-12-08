@@ -15,7 +15,7 @@ Everything runs on the device. No Firebase, no Supabase, no network permission, 
 APKs are attached to [Releases](https://github.com/shubh72010/recess-android/releases/latest).
 
 ```bash
-adb install -r Recess-1.1.0.apk
+adb install -r School-Canteen-1.1.1.apk
 ```
 
 Requires Android 7.0 (API 24) or newer. The APK is signed with a project self-signed key, so it
