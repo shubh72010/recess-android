@@ -80,7 +80,7 @@ fun ProfileScreen(account: Account, onSignOut: () -> Unit) {
             Spacer(Modifier.height(20.dp))
             SectionHeader("About this prototype")
             InfoNote(
-                "School Canteen runs entirely on this device. The menu, accounts, orders and payments are local demo data, " +
+                "EduMart runs entirely on this device. The menu, accounts, orders and payments are local demo data, " +
                     "kept in an on-device database so changes survive app restarts. Nothing is uploaded anywhere.",
             )
             Spacer(Modifier.height(16.dp))

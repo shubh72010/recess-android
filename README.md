@@ -1,4 +1,4 @@
-# School Canteen — cafeteria and uniform store
+# EduMart — cafeteria and uniform store
 
 An offline-first Android prototype for a school: parents order and pay (simulated) for their
 child's lunch or uniform, students show a single-use collection code, and staff run the menu,
@@ -12,10 +12,12 @@ Everything runs on the device. No Firebase, no Supabase, no network permission, 
 
 ## Download
 
-APKs are attached to [Releases](https://github.com/shubh72010/recess-android/releases/latest).
+One-tap install from the [EduMart website](https://shubh72010.github.io/recess-android/) (always
+points at the latest release), or grab the APK from
+[Releases](https://github.com/shubh72010/recess-android/releases/latest).
 
 ```bash
-adb install -r School-Canteen-1.1.1.apk
+adb install -r EduMart-1.2.0.apk
 ```
 
 Requires Android 7.0 (API 24) or newer. The APK is signed with a project self-signed key, so it

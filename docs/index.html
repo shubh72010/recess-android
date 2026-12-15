@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduMart — School cafeteria &amp; uniform store</title>
+<meta name="description" content="EduMart: order lunch and uniforms for your child, collect with a one-time code. Install the latest Android release in one tap.">
+<style>
+  :root{
+    --primary:#17604A; --primary-ink:#0E4634; --container:#CBEBDC;
+    --accent:#9A5A12; --accent-box:#F7E3C4;
+    --paper:#FAF6EF; --surface:#FFFDF9; --variant:#EFE9DE; --outline:#D5CEC0;
+    --ink:#1C1A16; --muted:#6B6558;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:16px/1.55 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+  a{color:var(--primary)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--outline)}
+  nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+  .brand{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--primary)}
+  nav .links{display:flex;gap:22px;margin-left:auto}
+  nav .links a{color:var(--muted);text-decoration:none;font-size:15px}
+  nav .links a:hover{color:var(--primary-ink)}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--primary);color:#fff;
+       font-weight:600;font-size:17px;text-decoration:none;padding:15px 30px;border-radius:14px;
+       box-shadow:0 2px 0 var(--primary-ink);transition:transform .12s ease,background .12s}
+  .btn:hover{background:var(--primary-ink);transform:translateY(-1px)}
+  .btn.small{padding:9px 20px;font-size:15px;border-radius:10px}
+  .meta{color:var(--muted);font-size:14px;margin-top:12px}
+  .meta code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+
+  /* hero */
+  header.hero{overflow:hidden;text-align:center;padding:72px 0 0}
+  .eyebrow{display:inline-block;background:var(--accent-box);color:var(--accent);
+           font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+           padding:6px 14px;border-radius:999px}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.03em;margin:22px auto 16px;max-width:14ch}
+  h1 em{font-style:normal;color:var(--primary)}
+  .sub{font-size:19px;color:var(--muted);max-width:56ch;margin:0 auto}
+  .cta-row{margin-top:32px}
+  .phones{display:flex;justify-content:center;gap:22px;margin-top:56px;align-items:flex-start}
+  .phone{border:1px solid var(--outline);border-radius:28px;background:var(--surface);
+         padding:8px;box-shadow:0 18px 40px rgba(28,26,22,.10);max-width:240px;width:100%}
+  .phone img{width:100%;border-radius:21px;display:block}
+  .phone figcaption{font-size:13px;color:var(--muted);padding:10px 4px 4px}
+  .phone.mid{transform:translateY(26px)}
+  @media (max-width:760px){ .phone.side{display:none} .phone{max-width:270px} nav .links a:not(.btn){display:none} }
+
+  /* sections */
+  section{padding:76px 0}
+  h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
+  .lede{color:var(--muted);max-width:62ch;margin:0 0 36px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:760px){ .cards{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--outline);border-radius:18px;padding:26px}
+  .card .who{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .card h3{margin:8px 0 8px;font-size:19px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--surface);border:1px solid var(--outline);border-radius:18px;padding:26px}
+  .step .n{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;
+           border-radius:50%;background:var(--primary);color:#fff;font-weight:700;margin-bottom:14px}
+  .step h3{margin:0 0 6px;font-size:17px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  .note{margin-top:18px;background:var(--container);border-radius:14px;padding:16px 20px;font-size:15px}
+
+  details{background:var(--surface);border:1px solid var(--outline);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;padding:14px 0}
+  details p{color:var(--muted);margin:0 0 16px;font-size:15px}
+
+  .final{background:var(--primary);border-radius:28px;color:#fff;text-align:center;padding:64px 28px}
+  .final h2{color:#fff}
+  .final p{color:var(--container);max-width:52ch;margin:0 auto 28px}
+  .final .btn{background:#fff;color:var(--primary-ink);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .final .btn:hover{background:var(--container)}
+
+  footer{padding:48px 0 32px;text-align:center}
+  .wordmark{font-size:clamp(56px,13vw,150px);font-weight:800;letter-spacing:-.045em;line-height:1;
+            color:var(--variant);user-select:none}
+  footer .fine{color:var(--muted);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#">Edu<span>Mart</span></a>
+  <div class="links">
+    <a href="#features">Features</a>
+    <a href="#install">How to install</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn small install-link" href="https://github.com/shubh72010/recess-android/releases/latest/download/EduMart-1.2.0.apk">Install app</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">VVDAV cafeteria &amp; uniform store</span>
+  <h1>Lunch and uniforms, <em>ordered before the bell.</em></h1>
+  <p class="sub">Parents order and pay for their child's lunch or uniform. Students collect
+     with a one-time code. Staff run the menu and the counter — all on one offline app.</p>
+  <div class="cta-row">
+    <a class="btn install-link" href="https://github.com/shubh72010/recess-android/releases/latest/download/EduMart-1.2.0.apk">↓ Install EduMart for Android</a>
+    <p class="meta" id="release-meta">Latest release · Android 7.0 or newer</p>
+  </div>
+
+  <div class="phones">
+    <figure class="phone side"><img src="screenshots/01-sign-in.png" alt="EduMart sign-in screen"><figcaption>Sign in as parent, student or staff</figcaption></figure>
+    <figure class="phone mid"><img src="screenshots/05-order-token.png" alt="Order collection code"><figcaption>One-time collection code</figcaption></figure>
+    <figure class="phone side"><img src="screenshots/03-staff-dashboard.png" alt="Staff dashboard"><figcaption>Staff dashboard</figcaption></figure>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>Built for the counter, not the couch</h2>
+  <p class="lede">Everything runs on the device — no account sign-up, no network, no data leaves the phone.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="who">Parents</div><h3>Order ahead, skip the queue</h3>
+      <p>Browse the canteen menu and the uniform store, pick sizes for shirts, add to cart and
+         check out in seconds. Orders are tied to your child automatically.</p>
+    </div>
+    <div class="card">
+      <div class="who">Students</div><h3>Collect with a code</h3>
+      <p>When your order is ready, show a single-use code at the counter. It works once,
+         so it can't be reused or shared.</p>
+    </div>
+    <div class="card">
+      <div class="who">Staff</div><h3>The whole counter in one place</h3>
+      <p>Walk orders from placed to ready, verify codes, manage the menu, prices, sizes and
+         sold-out items, and see today's reports.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install in three taps</h2>
+  <p class="lede">EduMart isn't on the Play Store — it's a direct install from the latest
+     GitHub release. One tap on the button fetches the newest version, every time.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>Tap “Install EduMart”</h3>
+      <p>The button downloads the latest release APK straight from GitHub. On a computer?
+         Open this page on your Android phone instead.</p></div>
+    <div class="step"><span class="n">2</span><h3>Allow the install</h3>
+      <p>Android will ask to allow installs from your browser. This permission is only for
+         this download — tap <b>Allow</b>.</p></div>
+    <div class="step"><span class="n">3</span><h3>Tap Install, then open</h3>
+      <p>Open the downloaded file, tap <b>Install</b>, and EduMart appears on your home screen.
+         Already have it? Installing again updates in place — your orders stay.</p></div>
+  </div>
+  <div class="note">Prefer the command line? <code>adb install -r EduMart-1.2.0.apk</code> does the same thing.</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2><p class="lede">The predictable ones.</p>
+  <details><summary>Is it free?</summary>
+    <p>Yes. EduMart is free, and everything in it — menu, accounts, orders, payments — is stored
+       locally on the phone as demo data. No money actually moves.</p></details>
+  <details><summary>Which phones does it run on?</summary>
+    <p>Any Android phone or tablet running Android 7.0 (API 24) or newer.</p></details>
+  <details><summary>Why not the Play Store?</summary>
+    <p>It's a school prototype distributed directly. The APK is signed with the project's own
+       key, so updates install cleanly over previous versions.</p></details>
+  <details><summary>Does it need the internet?</summary>
+    <p>Only to download the app itself. After that it runs fully offline — clearing app data
+       reseeds the demo menu, accounts and orders.</p></details>
+  <details><summary>How do updates work?</summary>
+    <p>Come back to this page and tap Install again. The button always points at the newest
+       GitHub release, and Android keeps your existing data.</p></details>
+</div></section>
+
+<section><div class="wrap">
+  <div class="final">
+    <h2>Get EduMart</h2>
+    <p>One tap, the latest version, straight from GitHub. Android 7.0 or newer.</p>
+    <a class="btn install-link" href="https://github.com/shubh72010/recess-android/releases/latest/download/EduMart-1.2.0.apk">↓ Install EduMart for Android</a>
+    <p class="meta" style="color:var(--container)" id="release-meta-2"></p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="wordmark">EduMart</div>
+  <p class="fine">EduMart · VVDAV cafeteria &amp; uniform store · <a href="https://github.com/shubh72010/recess-android/releases">All releases</a></p>
+</div></footer>
+
+<script>
+// Point every Install button at the newest GitHub release APK, so the page never
+// goes stale. The hardcoded href above is the fallback if the API is unreachable.
+(async () => {
+  const meta = { v: document.getElementById('release-meta'), v2: document.getElementById('release-meta-2') };
+  try {
+    const res = await fetch('https://api.github.com/repos/shubh72010/recess-android/releases/latest',
+      { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) return;
+    const rel = await res.json();
+    const apk = (rel.assets || []).find(a => a.name.toLowerCase().endsWith('.apk'));
+    if (!apk) return;
+    document.querySelectorAll('.install-link').forEach(a => a.href = apk.browser_download_url);
+    const size = (apk.size / 1048576).toFixed(1) + ' MB';
+    const digest = apk.digest ? ' · sha256 ' + apk.digest.replace('sha256:', '').slice(0, 12) + '…' : '';
+    const text = rel.tag_name + ' · ' + size + digest + ' · Android 7.0 or newer';
+    if (meta.v) meta.v.textContent = text;
+    if (meta.v2) meta.v2.textContent = text;
+  } catch (_) { /* keep the fallback href */ }
+})();
+</script>
+</body>
+</html>

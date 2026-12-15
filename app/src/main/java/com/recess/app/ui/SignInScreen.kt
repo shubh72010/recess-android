@@ -34,7 +34,7 @@ fun SignInScreen(viewModel: AuthViewModel) {
         Column(Modifier.padding(horizontal = 24.dp, vertical = 28.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("School Canteen", style = MaterialTheme.typography.displaySmall)
+                    Text("EduMart", style = MaterialTheme.typography.displaySmall)
                     Spacer(Modifier.height(4.dp))
                     Text(
                         "VVDAV cafeteria",

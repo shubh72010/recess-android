@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Recess"
+rootProject.name = "EduMart"
 include(":app")
