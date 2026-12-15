@@ -28,6 +28,7 @@
   nav .links{display:flex;gap:22px;margin-left:auto}
   nav .links a{color:var(--muted);text-decoration:none;font-size:15px}
   nav .links a:hover{color:var(--primary-ink)}
+  nav .links a.btn{color:#fff}
 
   .btn{display:inline-flex;align-items:center;gap:10px;background:var(--primary);color:#fff;
        font-weight:600;font-size:17px;text-decoration:none;padding:15px 30px;border-radius:14px;
@@ -36,6 +37,17 @@
   .btn.small{padding:9px 20px;font-size:15px;border-radius:10px}
   .meta{color:var(--muted);font-size:14px;margin-top:12px}
   .meta code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+
+  /* Lucide icons (lucide-static v0.469.0, ISC) — paths verbatim, sized by context */
+  figure{margin:0}
+  .lucide{width:20px;height:20px;flex:none}
+  .btn .lucide{width:19px;height:19px}
+  .btn.small .lucide{width:15px;height:15px}
+  .brand .lucide{width:21px;height:21px;color:var(--primary);vertical-align:-4px;margin-right:2px}
+  .eyebrow .lucide{width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+  .iconbox{display:inline-flex;background:var(--container);color:var(--primary-ink);
+           border-radius:12px;padding:10px;margin-bottom:14px}
+  .iconbox .lucide{width:24px;height:24px}
 
   /* hero */
   header.hero{overflow:hidden;text-align:center;padding:72px 0 0}
@@ -52,7 +64,7 @@
   .phone img{width:100%;border-radius:21px;display:block}
   .phone figcaption{font-size:13px;color:var(--muted);padding:10px 4px 4px}
   .phone.mid{transform:translateY(26px)}
-  @media (max-width:760px){ .phone.side{display:none} .phone{max-width:270px} nav .links a:not(.btn){display:none} }
+  @media (max-width:760px){ .phone.side{display:none} .phone{max-width:270px} nav .links a:not(.btn){display:none} .btn{font-size:16px;padding:14px 20px} }
 
   /* sections */
   section{padding:76px 0}
@@ -93,22 +105,22 @@
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="#">Edu<span>Mart</span></a>
+  <a class="brand" href="#"><svg class="lucide lucide-store" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /><path d="M2 7h20" /><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></svg>Edu<span>Mart</span></a>
   <div class="links">
     <a href="#features">Features</a>
     <a href="#install">How to install</a>
     <a href="#faq">FAQ</a>
-    <a class="btn small install-link" href="https://github.com/shubh72010/recess-android/releases/latest/download/EduMart-1.2.0.apk">Install app</a>
+    <a class="btn small install-link" href="https://github.com/shubh72010/recess-android/releases/latest/download/EduMart-1.2.0.apk"><svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>Install app</a>
   </div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <span class="eyebrow">VVDAV cafeteria &amp; uniform store</span>
+  <span class="eyebrow"><svg class="lucide lucide-utensils" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>VVDAV cafeteria &amp; uniform store</span>
   <h1>Lunch and uniforms, <em>ordered before the bell.</em></h1>
   <p class="sub">Parents order and pay for their child's lunch or uniform. Students collect
      with a one-time code. Staff run the menu and the counter — all on one offline app.</p>
   <div class="cta-row">
-    <a class="btn install-link" href="https://github.com/shubh72010/recess-android/releases/latest/download/EduMart-1.2.0.apk">↓ Install EduMart for Android</a>
+    <a class="btn install-link" href="https://github.com/shubh72010/recess-android/releases/latest/download/EduMart-1.2.0.apk"><svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>Install EduMart for Android</a>
     <p class="meta" id="release-meta">Latest release · Android 7.0 or newer</p>
   </div>
 
@@ -124,16 +136,19 @@
   <p class="lede">Everything runs on the device — no account sign-up, no network, no data leaves the phone.</p>
   <div class="cards">
     <div class="card">
+      <span class="iconbox"><svg class="lucide lucide-shopping-basket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9" /><path d="m19 11-4-7" /><path d="M2 11h20" /><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /><path d="M4.5 15.5h15" /><path d="m5 11 4-7" /><path d="m9 11 1 9" /></svg></span>
       <div class="who">Parents</div><h3>Order ahead, skip the queue</h3>
       <p>Browse the canteen menu and the uniform store, pick sizes for shirts, add to cart and
          check out in seconds. Orders are tied to your child automatically.</p>
     </div>
     <div class="card">
+      <span class="iconbox"><svg class="lucide lucide-ticket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></svg></span>
       <div class="who">Students</div><h3>Collect with a code</h3>
       <p>When your order is ready, show a single-use code at the counter. It works once,
          so it can't be reused or shared.</p>
     </div>
     <div class="card">
+      <span class="iconbox"><svg class="lucide lucide-chef-hat" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" /><path d="M6 17h12" /></svg></span>
       <div class="who">Staff</div><h3>The whole counter in one place</h3>
       <p>Walk orders from placed to ready, verify codes, manage the menu, prices, sizes and
          sold-out items, and see today's reports.</p>
@@ -181,14 +196,14 @@
   <div class="final">
     <h2>Get EduMart</h2>
     <p>One tap, the latest version, straight from GitHub. Android 7.0 or newer.</p>
-    <a class="btn install-link" href="https://github.com/shubh72010/recess-android/releases/latest/download/EduMart-1.2.0.apk">↓ Install EduMart for Android</a>
+    <a class="btn install-link" href="https://github.com/shubh72010/recess-android/releases/latest/download/EduMart-1.2.0.apk"><svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>Install EduMart for Android</a>
     <p class="meta" style="color:var(--container)" id="release-meta-2"></p>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <div class="wordmark">EduMart</div>
-  <p class="fine">EduMart · VVDAV cafeteria &amp; uniform store · <a href="https://github.com/shubh72010/recess-android/releases">All releases</a></p>
+  <p class="fine">EduMart · VVDAV cafeteria &amp; uniform store · <a href="https://github.com/shubh72010/recess-android/releases">All releases</a> · Icons: <a href="https://lucide.dev/license">Lucide (ISC)</a>, inlined from lucide-static v0.469.0</p>
 </div></footer>
 
 <script>
